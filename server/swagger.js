@@ -1,6 +1,10 @@
+import path from 'path';
+import { fileURLToPath } from 'url';
 import swaggerJsdoc from 'swagger-jsdoc';
 import swaggerUI from 'swagger-ui-express';
 import { DEV_URL, PROD_URL } from './config/constants.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const swaggerOptions = {
   definition: {
@@ -38,7 +42,10 @@ const swaggerOptions = {
       },
     ],
   },
-  apis: ['./routes/auth.js', './routes/movies.js'],
+  apis: [
+    path.join(__dirname, 'routes', 'auth.js'),
+    path.join(__dirname, 'routes', 'movies.js'),
+  ],
 };
 const swaggerDocs = swaggerJsdoc(swaggerOptions);
 
