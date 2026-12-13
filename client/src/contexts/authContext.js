@@ -60,7 +60,7 @@ const AuthProvider = ({ children }) => {
       setFormState({ name: '', email: '', password: '' });
     } catch (error) {
       setIsLoading(false);
-      toast.error(error);
+      toast.error(error.message || 'Something went wrong. Please try again.');
     }
   };
 
@@ -95,7 +95,7 @@ const AuthProvider = ({ children }) => {
       setFormState({ email: '', password: '' });
     } catch (error) {
       setIsLoading(false);
-      toast.error(error);
+      toast.error(error.message || 'Something went wrong. Please try again.');
     }
   };
 

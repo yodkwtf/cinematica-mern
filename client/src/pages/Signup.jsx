@@ -48,7 +48,14 @@ const Signup = () => {
       />
 
       <button type="submit" disabled={isLoading}>
-        Sign up
+        {isLoading ? (
+          <span className="btn-loading">
+            <span className="btn-spinner" />
+            Signing up...
+          </span>
+        ) : (
+          'Sign up'
+        )}
       </button>
 
       <div className="divider">
@@ -56,7 +63,12 @@ const Signup = () => {
         <span>or</span>
       </div>
 
-      <button type="submit" className="guest-btn" onClick={guestLogin}>
+      <button
+        type="button"
+        className="guest-btn"
+        onClick={guestLogin}
+        disabled={isLoading}
+      >
         Log in as Guest
       </button>
     </form>

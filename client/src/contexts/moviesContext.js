@@ -68,7 +68,7 @@ const MoviesProvider = ({ children }) => {
       }
       setIsLoading(false);
     } catch (error) {
-      toast.error(error);
+      toast.error(error.message || 'Something went wrong.');
       setIsLoading(false);
     }
   };
@@ -115,7 +115,7 @@ const MoviesProvider = ({ children }) => {
       });
       toast.success(data?.message);
     } catch (err) {
-      toast.error(err);
+      toast.error(err.message || 'Something went wrong.');
     }
   };
 
@@ -147,7 +147,7 @@ const MoviesProvider = ({ children }) => {
       dispatch({ type: 'DELETE_MOVIE', payload: id });
       toast.success(data?.message);
     } catch (err) {
-      toast.error(err);
+      toast.error(err.message || 'Something went wrong.');
     }
   };
 
@@ -198,7 +198,7 @@ const MoviesProvider = ({ children }) => {
       setIsEditing(false);
       toast.success(data?.message);
     } catch (err) {
-      toast.error(err);
+      toast.error(err.message || 'Something went wrong.');
     }
   };
 
