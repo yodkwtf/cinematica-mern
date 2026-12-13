@@ -5,5 +5,8 @@
   "private": true,
   "engines": {
     "node": "22.x"
+  },
+  "scripts": {
+    "vercel-build": "cd client && npm install && CI=false npm run build"
   }
 }

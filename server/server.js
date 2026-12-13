@@ -1,7 +1,7 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
-import { swaggerUI, swaggerDocs } from './swagger.js';
+import { swaggerUI, swaggerDocs, swaggerUiOptions } from './swagger.js';
 import connectDB from './config/db.js';
 import authRouter from './routes/auth.js';
 import movieRouter from './routes/movies.js';
@@ -19,7 +19,11 @@ app.use((req, res, next) => {
 });
 
 // routes
-app.use('/api-docs', swaggerUI.serve, swaggerUI.setup(swaggerDocs));
+app.use(
+  '/api-docs',
+  swaggerUI.serve,
+  swaggerUI.setup(swaggerDocs, swaggerUiOptions)
+);
 app.get('/', (req, res) => {
   return res.json({
     message: 'Welcome to Cinematica API',

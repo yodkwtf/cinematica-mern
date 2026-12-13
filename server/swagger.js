@@ -42,6 +42,17 @@ const swaggerOptions = {
 };
 const swaggerDocs = swaggerJsdoc(swaggerOptions);
 
+// On Vercel's serverless runtime, swagger-ui-express cannot serve its own
+// static assets (they are not bundled with the function), which renders a blank page.
+const SWAGGER_CDN = 'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5';
+const swaggerUiOptions = {
+  customCssUrl: `${SWAGGER_CDN}/swagger-ui.css`,
+  customJs: [
+    `${SWAGGER_CDN}/swagger-ui-bundle.js`,
+    `${SWAGGER_CDN}/swagger-ui-standalone-preset.js`,
+  ],
+};
+
 /**
  * @swagger
  * tags:
@@ -51,4 +62,4 @@ const swaggerDocs = swaggerJsdoc(swaggerOptions);
  *   description: Movie-related APIs
  */
 
-export { swaggerUI, swaggerDocs };
+export { swaggerUI, swaggerDocs, swaggerUiOptions };
