@@ -1,0 +1,9 @@
+{
+  "name": "cinematica-mern",
+  "version": "1.0.0",
+  "description": "Cinematica MERN app - client and API served from one Vercel project.",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  }
+}
